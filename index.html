@@ -9,81 +9,92 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root{--ink:#18202c;--muted:#5b6675;--line:#e4e7ec;--bg:#f7f8fa;--card:#fff;--accent:#1f5f8b;--accent2:#2f8f83;--soft:#eaf2f8;--navy:#0f2a44}
-  *{box-sizing:border-box}html{scroll-behavior:smooth}
-  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Inter",system-ui,-apple-system,"Segoe UI",sans-serif}
-  a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
-  .wrap{max-width:960px;margin:0 auto;padding:0 1.5rem}
-  nav{position:sticky;top:0;z-index:20;background:rgba(15,42,68,.96);backdrop-filter:blur(6px)}
-  nav .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:.7rem;padding-bottom:.7rem}
-  nav .brand{font-family:"Source Serif 4",Georgia,serif;font-weight:600;color:#fff;font-size:1.05rem}
-  nav ul{list-style:none;margin:0;padding:0;display:flex;gap:1.3rem;flex-wrap:wrap}
-  nav ul a{color:#c9d6e4;font-size:.88rem;font-weight:500}nav ul a:hover{color:#fff;text-decoration:none}
+  :root {
+    --ink: #1c2330;
+    --muted: #5a6475;
+    --line: #e3e6ea;
+    --bg: #fbfbf9;
+    --card: #ffffff;
+    --accent: #1f5f8b;
+    --accent-soft: #e8f0f6;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.65 "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(251,251,249,.92); backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .7rem 1.5rem; }
+  nav .brand { font-family: "Source Serif 4", Georgia, serif; font-weight: 600; font-size: 1.05rem; color: var(--ink); }
+  nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 1.2rem; flex-wrap: wrap; }
+  nav ul a { color: var(--muted); font-size: .9rem; font-weight: 500; }
+  nav ul a:hover { color: var(--accent); text-decoration: none; }
+  .wrap { max-width: 920px; margin: 0 auto; }
+  main .wrap { padding: 0 1.5rem; }
 
-  .hero{background:linear-gradient(135deg,#0f2a44 0%,#1f5f8b 60%,#2f8f83 100%);color:#fff;padding:4.2rem 0 4.6rem;position:relative;overflow:hidden}
-  .hero::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:rgba(255,255,255,.06)}
-  .hero .grid{display:grid;grid-template-columns:auto 1fr;gap:2.2rem;align-items:center;position:relative;z-index:1}
-  .avatar{width:136px;height:136px;border-radius:50%;background:rgba(255,255,255,.12);border:3px solid rgba(255,255,255,.55);
-    display:flex;align-items:center;justify-content:center;font-family:"Source Serif 4",Georgia,serif;font-size:2.9rem;font-weight:600;letter-spacing:.02em}
-  .hero h1{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:clamp(2rem,4.4vw,2.8rem);line-height:1.12;margin:0 0 .35rem}
-  .hero .role{color:#d3e3ef;font-size:1.08rem;margin:0 0 1.1rem}
-  .hero p.lead{max-width:40rem;margin:0 0 1.5rem;color:#eef4f9}
-  .social{display:flex;flex-wrap:wrap;gap:.55rem}
-  .social a{display:inline-flex;align-items:center;gap:.45rem;padding:.45rem .9rem;border-radius:999px;background:rgba(255,255,255,.12);
-    border:1px solid rgba(255,255,255,.28);color:#fff;font-size:.88rem;font-weight:500;transition:background .15s}
-  .social a:hover{background:rgba(255,255,255,.24);text-decoration:none}
-  .social svg{width:17px;height:17px;fill:currentColor;flex:none}
+  header.hero { padding: 4.5rem 0 3rem; border-bottom: 1px solid var(--line); }
+  .hero h1 {
+    font-family: "Source Serif 4", Georgia, serif; font-weight: 600;
+    font-size: clamp(2rem, 4.5vw, 2.8rem); line-height: 1.15; margin: 0 0 .4rem;
+  }
+  .hero .role { font-size: 1.1rem; color: var(--muted); margin: 0 0 1.4rem; }
+  .hero p.lead { font-size: 1.05rem; max-width: 46rem; margin: 0 0 1.6rem; }
+  .links { display: flex; flex-wrap: wrap; gap: .6rem; }
+  .btn {
+    display: inline-block; padding: .45rem .95rem; border-radius: 6px;
+    border: 1px solid var(--line); background: var(--card); color: var(--ink);
+    font-size: .9rem; font-weight: 500;
+  }
+  .btn:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn.primary:hover { background: #174a6d; color: #fff; }
 
-  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:-2.4rem;position:relative;z-index:2}
-  .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1rem 1.1rem;box-shadow:0 6px 18px rgba(15,42,68,.07)}
-  .stat b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:1.55rem;color:var(--navy);line-height:1.2}
-  .stat span{color:var(--muted);font-size:.86rem}
+  section { padding: 3rem 0 1rem; }
+  h2 {
+    font-family: "Source Serif 4", Georgia, serif; font-weight: 600;
+    font-size: 1.6rem; margin: 0 0 1.3rem;
+  }
+  h3 { font-size: 1.02rem; font-weight: 600; margin: 0 0 .2rem; }
+  .muted { color: var(--muted); }
+  .small { font-size: .9rem; }
 
-  section{padding:3.2rem 0 .6rem}
-  h2{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:1.65rem;margin:0 0 1.3rem;display:flex;align-items:center;gap:.7rem}
-  h2::before{content:"";width:6px;height:1.4rem;border-radius:3px;background:linear-gradient(var(--accent),var(--accent2))}
-  h3{font-size:1.02rem;font-weight:600;margin:0 0 .2rem}
-  .muted{color:var(--muted)}.small{font-size:.9rem}
-  .panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.4rem 1.6rem}
+  .tags { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+  .tags li { background: var(--accent-soft); color: #174a6d; padding: .3rem .75rem; border-radius: 999px; font-size: .88rem; }
 
-  .tags{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1.2rem;padding:0;list-style:none}
-  .tags li{background:var(--soft);color:#174a6d;padding:.32rem .8rem;border-radius:999px;font-size:.87rem;font-weight:500}
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1rem; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 1.2rem 1.3rem; }
+  .card h3 { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 1.05rem; }
+  .card p { margin: .4rem 0 .8rem; font-size: .94rem; }
+  .card .card-links { display: flex; gap: 1rem; flex-wrap: wrap; font-size: .9rem; font-weight: 500; }
 
-  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.3rem 1.4rem;border-top:4px solid var(--accent);transition:box-shadow .15s,transform .15s}
-  .card:nth-child(2){border-top-color:var(--accent2)}
-  .card:hover{box-shadow:0 10px 24px rgba(15,42,68,.09);transform:translateY(-2px)}
-  .card h3{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:1.08rem}
-  .card .kind{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
-  .card p{margin:.45rem 0 .9rem;font-size:.93rem}
-  .card .card-links{display:flex;gap:.5rem;flex-wrap:wrap}
-  .card .card-links a{font-size:.83rem;font-weight:500;padding:.25rem .7rem;border:1px solid var(--line);border-radius:6px;color:var(--ink)}
-  .card .card-links a:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+  ol.pubs { padding-left: 1.3rem; margin: 0; }
+  ol.pubs li { margin-bottom: 1rem; padding-left: .3rem; }
+  .pubs .title { font-weight: 600; }
+  .pubs .venue { font-style: italic; }
+  .label { display: inline-block; font-size: .72rem; font-weight: 600; text-transform: uppercase; letter-spacing: .04em;
+           background: #f3ede1; color: #7a5a1c; border-radius: 4px; padding: .05rem .4rem; margin-right: .35rem; vertical-align: 1px; }
+  h4 { font-size: .82rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 1.6rem 0 .7rem; font-weight: 600; }
 
-  ol.pubs{padding-left:1.3rem;margin:0}ol.pubs li{margin-bottom:.95rem;padding-left:.3rem}
-  .pubs .title{font-weight:600}.pubs .venue{font-style:italic}
-  .pubs a.pill{font-size:.78rem;font-weight:600;padding:.05rem .5rem;border-radius:4px;background:var(--soft);margin-left:.2rem}
-  .pubs a.pill:hover{text-decoration:none;background:#d7e7f3}
-  h4{font-size:.8rem;text-transform:uppercase;letter-spacing:.07em;color:var(--accent);margin:1.5rem 0 .7rem;font-weight:600}
-  h4:first-child{margin-top:0}
+  .timeline { list-style: none; margin: 0; padding: 0; }
+  .timeline li { display: grid; grid-template-columns: 7.5rem 1fr; gap: 1rem; padding: .9rem 0; border-top: 1px solid var(--line); }
+  .timeline li:first-child { border-top: 0; }
+  .timeline .when { color: var(--muted); font-size: .9rem; padding-top: .1rem; }
+  .timeline ul { margin: .4rem 0 0; padding-left: 1.1rem; font-size: .94rem; }
+  .timeline ul li { display: list-item; border: 0; padding: .1rem 0; }
 
-  .timeline{list-style:none;margin:0;padding:0}
-  .timeline>li{display:grid;grid-template-columns:8rem 1fr;gap:1rem;padding:1rem 0;border-top:1px solid var(--line)}
-  .timeline>li:first-child{border-top:0;padding-top:0}
-  .timeline .when{color:var(--accent);font-size:.88rem;font-weight:600;padding-top:.1rem}
-  .timeline ul{margin:.45rem 0 0;padding-left:1.1rem;font-size:.94rem}.timeline ul li{padding:.1rem 0}
+  footer { margin-top: 3rem; border-top: 1px solid var(--line); padding: 2rem 0 3rem; }
+  footer .wrap { padding: 0 1.5rem; }
 
-  footer{margin-top:3.5rem;background:var(--navy);color:#c9d6e4;padding:2.4rem 0 2.6rem}
-  footer h2{color:#fff}footer a{color:#fff}
-  footer .social a{background:rgba(255,255,255,.08)}
-  footer .fine{margin-top:1.4rem;font-size:.8rem;color:#8ea4ba}
-
-  @media (max-width:720px){
-    nav ul{display:none}
-    .hero .grid{grid-template-columns:1fr;gap:1.2rem}.avatar{width:96px;height:96px;font-size:2rem}
-    .stats{grid-template-columns:repeat(2,1fr)}
-    .timeline>li{grid-template-columns:1fr;gap:.2rem}
-    .panel{padding:1.1rem 1.1rem}
+  @media (max-width: 640px) {
+    nav ul { display: none; }
+    .timeline li { grid-template-columns: 1fr; gap: .2rem; }
   }
 </style>
 </head>
@@ -98,89 +109,71 @@
       <li><a href="#publications">Publications</a></li>
       <li><a href="#experience">Experience</a></li>
       <li><a href="#teaching">Teaching</a></li>
-      <li><a href="#education">Education</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </div>
 </nav>
 
-<header class="hero" id="top">
-  <div class="wrap grid">
-    <div class="avatar" aria-hidden="true">AM</div>
-    <div>
-      <h1>M. Abdullah Al-Mamun, PhD</h1>
-      <p class="role">Biostatistician &middot; Bayesian methods for clinical trials &middot; New Orleans, Louisiana</p>
-      <p class="lead">
-        I develop Bayesian methods for personalized and small-sample clinical trials, with a focus on
-        finding which patients respond differently to treatment. I earned my PhD in Biostatistics from
-        LSU Health Sciences Center in 2026, and before that spent six years analyzing large population
-        health surveys at icddr,b in Bangladesh. I write open-source R software so that the methods I
-        develop can be used by others.
-      </p>
-      <div class="social">
-        <a href="mailto:abdullah.al.mamun.stat@gmail.com"><svg viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.2L3.6 6.8v.1L12 12.6l8.4-5.7v-.1L12 12.2zM3.5 8.6V17.5h17V8.6L12 14.4 3.5 8.6z"/></svg>Email</a>
-        <a href="https://www.linkedin.com/in/m-abdullah-al-mamun-31061579/"><svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a>
-        <a href="https://scholar.google.com/citations?user=gcefnZAAAAAJ&amp;hl=en"><svg viewBox="0 0 24 24"><path d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm0-24L0 9.5l4.84 3.94A8.5 8.5 0 0 1 12 9.5a8.5 8.5 0 0 1 7.16 3.94L24 9.5z"/></svg>Google Scholar</a>
-        <a href="https://orcid.org/0000-0003-1012-6347"><svg viewBox="0 0 24 24"><path d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24zM7.37 4.38c.48 0 .88.4.88.88s-.4.88-.88.88-.88-.4-.88-.88.4-.88.88-.88zm-.66 3.04h1.32v9.18H6.71V7.42zm3.25 0h3.57c3.4 0 4.89 2.43 4.89 4.6 0 2.36-1.85 4.59-4.87 4.59H9.96V7.42zm1.32 1.19v6.8h2.1c2.99 0 3.67-2.27 3.67-3.4 0-1.84-1.17-3.4-3.74-3.4h-2.03z"/></svg>ORCID</a>
-        <a href="https://github.com/abdullah-al-mamun-stat"><svg viewBox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.1 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>GitHub</a>
-      </div>
-    </div>
-  </div>
-</header>
-
-<main>
+<main id="top">
 <div class="wrap">
 
-  <div class="stats">
-    <div class="stat"><b>PhD 2026</b><span>Biostatistics, LSU Health</span></div>
-    <div class="stat"><b>10+ years</b><span>analyzing health data</span></div>
-    <div class="stat"><b>2</b><span>open-source R packages</span></div>
-    <div class="stat"><b>4</b><span>papers: 3 peer-reviewed, 1 preprint</span></div>
-  </div>
+  <header class="hero">
+    <h1>M. Abdullah Al-Mamun, PhD</h1>
+    <p class="role">Biostatistician &middot; New Orleans, Louisiana</p>
+    <p class="lead">
+      I develop Bayesian methods for personalized and small-sample clinical trials, with a focus on
+      finding which patients respond differently to treatment. I earned my PhD in Biostatistics from
+      LSU Health Sciences Center in 2026, and before that spent six years analyzing large population
+      health surveys at icddr,b in Bangladesh. I write open-source R software so that the methods I
+      develop can be used by others.
+    </p>
+    <div class="links">
+      <a class="btn primary" href="mailto:abdullah.al.mamun.stat@gmail.com">Email me</a>
+      <a class="btn" href="https://www.linkedin.com/in/m-abdullah-al-mamun-31061579/">LinkedIn</a>
+      <a class="btn" href="https://scholar.google.com/citations?user=gcefnZAAAAAJ&amp;hl=en">Google Scholar</a>
+      <a class="btn" href="https://orcid.org/0000-0003-1012-6347">ORCID</a>
+      <a class="btn" href="https://github.com/abdullah-al-mamun-stat">GitHub</a>
+    </div>
+  </header>
 
   <section id="research">
-    <h2>Research</h2>
-    <div class="panel">
-      <ul class="tags">
-        <li>N-of-1 and personalized trials</li>
-        <li>Heterogeneous treatment effects</li>
-        <li>Bayesian hierarchical and clustering models</li>
-        <li>Clinical trial design and methodology</li>
-        <li>Longitudinal and survival analysis</li>
-        <li>Binary regression and robust inference</li>
-        <li>Environmental and population health</li>
-        <li>Statistical software in R and C++</li>
-      </ul>
-      <p style="margin:0">
-        My dissertation, <em>Bayesian Analyses and Design of Aggregated N-of-1 Clinical Trials</em>
-        (advisor: Andrew G. Chapple), proposes a Bayesian clustering model that borrows information
-        locally, among patients who respond alike, rather than shrinking every patient toward one global
-        mean. This helps find subgroups of responders in series of N-of-1 trials. I also extended a
-        Bayesian hierarchical model for these trials to handle time, block and period effects through
-        spike-and-slab priors.
-      </p>
-    </div>
+    <h2>Research interests</h2>
+    <ul class="tags">
+      <li>N-of-1 and personalized trials</li>
+      <li>Heterogeneous treatment effects</li>
+      <li>Bayesian hierarchical and clustering models</li>
+      <li>Clinical trial design and methodology</li>
+      <li>Longitudinal and repeated-measures data</li>
+      <li>Binary regression and robust inference</li>
+      <li>Environmental and population health</li>
+      <li>Statistical software in R and C++</li>
+    </ul>
+    <p style="margin-top:1.4rem">
+      My dissertation, <em>Bayesian Analyses and Design of Aggregated N-of-1 Clinical Trials</em>
+      (advisor: Andrew G. Chapple), proposes a Bayesian clustering model that borrows information
+      locally, among patients who respond alike, rather than shrinking every patient toward one global
+      mean. This helps find subgroups of responders in series of N-of-1 trials.
+    </p>
   </section>
 
   <section id="software">
     <h2>Software</h2>
     <div class="cards">
       <div class="card">
-        <div class="kind">R package &middot; Rcpp</div>
         <h3>BayesClustNof1</h3>
-        <p>Bayesian analysis of aggregated N-of-1 trials. Implements the hierarchical and clustering
-          models from my dissertation, including spike-and-slab time, block and period effects.</p>
+        <p>R package with an Rcpp back end for Bayesian analysis of aggregated N-of-1 trials. It
+          implements the hierarchical and clustering models from my dissertation, including
+          spike-and-slab time, block and period effects.</p>
         <div class="card-links">
           <a href="https://github.com/abdullah-al-mamun-stat/BayesClustNof1">GitHub</a>
-          <a href="https://doi.org/10.5281/zenodo.24647903">Zenodo</a>
+          <a href="https://doi.org/10.5281/zenodo.24647903">Zenodo archive</a>
         </div>
       </div>
       <div class="card">
-        <div class="kind">R package</div>
         <h3>binregMML</h3>
-        <p>Binary regression with logistic and nonlogistic links (probit, complementary log-log,
-          Student t, generalized logistic) fitted by modified maximum likelihood, following Tiku and
-          Vaughan (1997). With Juhnar Esmeralda and Evrim Oral.</p>
+        <p>R package for binary regression with logistic and nonlogistic links (probit, complementary
+          log-log, Student t, generalized logistic) fitted by modified maximum likelihood, following
+          Tiku and Vaughan (1997). With Juhnar Esmeralda and Evrim Oral.</p>
         <div class="card-links">
           <a href="https://github.com/abdullah-al-mamun-stat/binregMML">GitHub</a>
           <a href="https://abdullah-al-mamun-stat.github.io/binregMML/">Website</a>
@@ -192,73 +185,70 @@
 
   <section id="publications">
     <h2>Publications</h2>
-    <div class="panel">
-      <h4>Preprint</h4>
-      <ol class="pubs">
-        <li>
-          <strong>Al-Mamun, M. A.</strong>, &amp; Chapple, A. G. (2026).
-          <span class="title">Local versus global borrowing of patient-specific treatment effects in series of N-of-1 trials.</span>
-          <span class="venue">arXiv</span>:2612.09767.
-          <a class="pill" href="https://arxiv.org/abs/2612.09767">arXiv</a>
-          <a class="pill" href="https://doi.org/10.5281/zenodo.24664458">Code</a>
-        </li>
-      </ol>
 
-      <h4>Peer-reviewed articles</h4>
-      <ol class="pubs">
-        <li>
-          Guo, C., Mathieu-Campbell, M. E., Blanchard, T., Khachatryan, L., <strong>Al-Mamun, M. A.</strong>, Yu, Q.,
-          Lard, M. L., Ogunmusi, O., Vallee, B., Subra, W., Edwards, I., Malone, D., Lomnicki, S., Cormier, S. A.,
-          &amp; Richmond-Bryant, J. (2025).
-          <span class="title">Persistent chemicals in particulate matter (PM) near a hazardous waste thermal treatment facility.</span>
-          <span class="venue">Atmospheric Pollution Research</span>, 17(2), 102769.
-          <a class="pill" href="https://doi.org/10.1016/j.apr.2025.102769">DOI</a>
-        </li>
-        <li>
-          Bakshi, A., Baconguis, L., <strong>Al-Mamun, M. A.</strong>, Yu, Q., Richmond-Bryant, J., &amp; Cormier, S. A. (2025).
-          <span class="title">A case study of long-term disease burden in a rural community near an open burn facility.</span>
-          <span class="venue">Experimental Biology and Medicine</span>, 250, 10710.
-          <a class="pill" href="https://doi.org/10.3389/ebm.2025.10710">DOI</a>
-        </li>
-        <li>
-          Ahsan, K. Z., Arifeen, S. E., <strong>Al-Mamun, M. A.</strong>, Khan, S. H., &amp; Chakraborty, N. (2017).
-          <span class="title">Effects of individual, household and community characteristics on child nutritional status in the slums of urban Bangladesh.</span>
-          <span class="venue">Archives of Public Health</span>, 75(1), 9.
-          <a class="pill" href="https://doi.org/10.1186/s13690-017-0176-x">DOI</a>
-        </li>
-      </ol>
+    <h4>Preprint</h4>
+    <ol class="pubs">
+      <li>
+        <strong>Al-Mamun, M. A.</strong>, &amp; Chapple, A. G. (2026).
+        <span class="title">Local versus global borrowing of patient-specific treatment effects in series of N-of-1 trials.</span>
+        <span class="venue">arXiv</span>:2612.09767.
+        <a href="https://arxiv.org/abs/2612.09767">arXiv</a> &middot;
+        <a href="https://doi.org/10.5281/zenodo.24664458">Reproducibility archive</a>
+      </li>
+    </ol>
 
-      <h4>Dissertation</h4>
-      <ol class="pubs">
-        <li>
-          <strong>Al-Mamun, M. A.</strong> (2026).
-          <span class="title">Bayesian Analyses and Design of Aggregated N-of-1 Clinical Trials.</span>
-          PhD dissertation, LSU Health Sciences Center, New Orleans.
-          <a class="pill" href="https://digitalscholar.lsuhsc.edu/cgi/viewcontent.cgi?article=1019&amp;context=etd_sph">Full text</a>
-          <a class="pill" href="https://www.proquest.com/docview/3364729799">ProQuest</a>
-        </li>
-      </ol>
+    <h4>Peer-reviewed articles</h4>
+    <ol class="pubs">
+      <li>
+        Guo, C., Mathieu-Campbell, M. E., Blanchard, T., Khachatryan, L., <strong>Al-Mamun, M. A.</strong>, Yu, Q.,
+        Lard, M. L., Ogunmusi, O., Vallee, B., Subra, W., Edwards, I., Malone, D., Lomnicki, S., Cormier, S. A.,
+        &amp; Richmond-Bryant, J. (2025).
+        <span class="title">Persistent chemicals in particulate matter (PM) near a hazardous waste thermal treatment facility.</span>
+        <span class="venue">Atmospheric Pollution Research</span>, 17(2), 102769.
+        <a href="https://doi.org/10.1016/j.apr.2025.102769">DOI</a>
+      </li>
+      <li>
+        Bakshi, A., Baconguis, L., <strong>Al-Mamun, M. A.</strong>, Yu, Q., Richmond-Bryant, J., &amp; Cormier, S. A. (2025).
+        <span class="title">A case study of long-term disease burden in a rural community near an open burn facility.</span>
+        <span class="venue">Experimental Biology and Medicine</span>, 250, 10710.
+        <a href="https://doi.org/10.3389/ebm.2025.10710">DOI</a>
+      </li>
+      <li>
+        Ahsan, K. Z., Arifeen, S. E., <strong>Al-Mamun, M. A.</strong>, Khan, S. H., &amp; Chakraborty, N. (2017).
+        <span class="title">Effects of individual, household and community characteristics on child nutritional status in the slums of urban Bangladesh.</span>
+        <span class="venue">Archives of Public Health</span>, 75(1), 9.
+        <a href="https://doi.org/10.1186/s13690-017-0176-x">DOI</a>
+      </li>
+    </ol>
 
-      <h4>Selected presentations</h4>
-      <ol class="pubs">
-        <li>
-          <strong>Al-Mamun, M. A.</strong>, &amp; Chapple, A. G. (2025).
-          <span class="title">Bayesian analyses and design of aggregated N-of-1 clinical trials.</span>
-          Poster, Joint Statistical Meetings, Nashville, TN.
-        </li>
-        <li>
-          Esmeralda, J., <strong>Al-Mamun, M. A.</strong>, &amp; Oral, E. (2024).
-          <span class="title">Implementing binary regression in R: An application to environmental data.</span>
-          Poster, SPH Delta Omega Honors Day, LSU Health Sciences Center, New Orleans, LA.
-        </li>
-      </ol>
-      <p class="small muted" style="margin:.4rem 0 0">Full list on <a href="https://scholar.google.com/citations?user=gcefnZAAAAAJ&amp;hl=en">Google Scholar</a> and <a href="https://orcid.org/0000-0003-1012-6347">ORCID</a>.</p>
-    </div>
+    <h4>Dissertation</h4>
+    <ol class="pubs">
+      <li>
+        <strong>Al-Mamun, M. A.</strong> (2026).
+        <span class="title">Bayesian Analyses and Design of Aggregated N-of-1 Clinical Trials.</span>
+        PhD dissertation, LSU Health Sciences Center, New Orleans.
+        <a href="https://digitalscholar.lsuhsc.edu/cgi/viewcontent.cgi?article=1019&amp;context=etd_sph">Full text</a> &middot;
+        <a href="https://www.proquest.com/docview/3364729799">ProQuest</a>
+      </li>
+    </ol>
+
+    <h4>Selected presentations</h4>
+    <ol class="pubs">
+      <li>
+        <strong>Al-Mamun, M. A.</strong>, &amp; Chapple, A. G. (2025).
+        <span class="title">Bayesian analyses and design of aggregated N-of-1 clinical trials.</span>
+        Poster, Joint Statistical Meetings, Nashville, TN.
+      </li>
+      <li>
+        Esmeralda, J., <strong>Al-Mamun, M. A.</strong>, &amp; Oral, E. (2024).
+        <span class="title">Implementing binary regression in R: An application to environmental data.</span>
+        Poster, SPH Delta Omega Honors Day, LSU Health Sciences Center, New Orleans, LA.
+      </li>
+    </ol>
   </section>
 
   <section id="experience">
     <h2>Experience</h2>
-    <div class="panel">
     <ul class="timeline">
       <li>
         <div class="when">2022&ndash;2026</div>
@@ -285,38 +275,31 @@
         </div>
       </li>
     </ul>
-    </div>
   </section>
 
   <section id="teaching">
     <h2>Teaching</h2>
-    <div class="panel">
-    <p class="muted small" style="margin:0 0 1rem">Secondary Instructor and Graduate Teaching Assistant, School of Public Health, LSU Health Sciences Center, 2021&ndash;2025</p>
+    <p class="muted small" style="margin-top:-.6rem">Secondary Instructor and Graduate Teaching Assistant, School of Public Health, LSU Health Sciences Center, 2021&ndash;2025</p>
     <ul class="timeline">
       <li><div class="when">BIOS 6314</div><div><h3>Clinical Trials Methodology</h3><div class="muted small">Secondary instructor. Study protocols, statistical analysis plans, sample size, trial phases, and parallel, crossover and N-of-1 designs.</div></div></li>
       <li><div class="when">BIOS 6210</div><div><h3>Categorical Data Analysis</h3><div class="muted small">Secondary instructor. Course materials, solution sets and grading.</div></div></li>
       <li><div class="when">BIOS 6100/6102</div><div><h3>Biostatistical Methods I and II</h3><div class="muted small">Teaching assistant. SAS and Stata labs on regression, hypothesis testing and data management.</div></div></li>
       <li><div class="when">BIOS 3115</div><div><h3>Basic Statistics</h3><div class="muted small">Teaching assistant for undergraduate nursing students.</div></div></li>
     </ul>
-    </div>
   </section>
 
   <section id="education">
     <h2>Education</h2>
-    <div class="panel">
     <ul class="timeline">
-      <li><div class="when">2021&ndash;2026</div><div><h3>PhD in Biostatistics</h3><div class="muted small">School of Public Health, LSU Health Sciences Center, New Orleans<br>Dissertation: <em>Bayesian Analyses and Design of Aggregated N-of-1 Clinical Trials</em> &middot; Advisor: Andrew G. Chapple</div></div></li>
-      <li><div class="when">2014&ndash;2015</div><div><h3>MS in Applied Statistics</h3><div class="muted small">Institute of Applied Statistics and Data Science, University of Dhaka, Bangladesh<br>Thesis: <em>Hypothesis Testing in Two-Stage Randomized Clinical Trials</em></div></div></li>
-      <li><div class="when">2010&ndash;2013</div><div><h3>BS in Applied Statistics</h3><div class="muted small">Institute of Applied Statistics and Data Science, University of Dhaka, Bangladesh</div></div></li>
+      <li><div class="when">2021&ndash;2026</div><div><h3>PhD in Biostatistics</h3><div class="muted small">LSU Health Sciences Center, School of Public Health, New Orleans</div></div></li>
+      <li><div class="when">2014&ndash;2015</div><div><h3>MS in Applied Statistics</h3><div class="muted small">University of Dhaka, Bangladesh</div></div></li>
+      <li><div class="when">2010&ndash;2013</div><div><h3>BS in Applied Statistics</h3><div class="muted small">University of Dhaka, Bangladesh</div></div></li>
     </ul>
-    </div>
   </section>
 
   <section id="skills">
     <h2>Tools</h2>
-    <ul class="tags">
-      <li>R</li><li>Rcpp / C++</li><li>R package development</li><li>SAS</li><li>Stata</li><li>Git and GitHub</li><li>R Markdown</li><li>LaTeX</li>
-    </ul>
+    <p style="margin:0">R (package development, Rcpp), SAS, Stata, Git and GitHub, R Markdown, LaTeX.</p>
   </section>
 
 </div>
@@ -325,15 +308,12 @@
 <footer id="contact">
   <div class="wrap">
     <h2>Contact</h2>
-    <p style="margin:0 0 1.1rem">I&rsquo;m happy to hear about collaborations and opportunities in biostatistics.
-      Email: <a href="mailto:abdullah.al.mamun.stat@gmail.com">abdullah.al.mamun.stat@gmail.com</a></p>
-    <div class="social">
-      <a href="https://www.linkedin.com/in/m-abdullah-al-mamun-31061579/">LinkedIn</a>
-      <a href="https://scholar.google.com/citations?user=gcefnZAAAAAJ&amp;hl=en">Google Scholar</a>
-      <a href="https://orcid.org/0000-0003-1012-6347">ORCID</a>
-      <a href="https://github.com/abdullah-al-mamun-stat">GitHub</a>
-    </div>
-    <p class="fine">&copy; 2026 M. Abdullah Al-Mamun &middot; New Orleans, Louisiana</p>
+    <p style="margin:0 0 .3rem">
+      <a href="mailto:abdullah.al.mamun.stat@gmail.com">abdullah.al.mamun.stat@gmail.com</a>
+    </p>
+    <p class="muted small" style="margin:0">
+      <a href="https://www.linkedin.com/in/m-abdullah-al-mamun-31061579/">LinkedIn</a> &middot; <a href="https://scholar.google.com/citations?user=gcefnZAAAAAJ&amp;hl=en">Google Scholar</a> &middot; <a href="https://orcid.org/0000-0003-1012-6347">ORCID</a> &middot; <a href="https://github.com/abdullah-al-mamun-stat">GitHub</a>
+    </p>
   </div>
 </footer>
 
