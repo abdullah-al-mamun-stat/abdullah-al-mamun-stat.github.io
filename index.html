@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M. Abdullah Al-Mamun, PhD | Biostatistician</title>
+<meta name="description" content="M. Abdullah Al-Mamun, PhD in Biostatistics. Bayesian methods for N-of-1 and clinical trials, heterogeneous treatment effects, and statistical software in R.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1c2330;
+    --muted: #5a6475;
+    --line: #e3e6ea;
+    --bg: #fbfbf9;
+    --card: #ffffff;
+    --accent: #1f5f8b;
+    --accent-soft: #e8f0f6;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.65 "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(251,251,249,.92); backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .7rem 1.5rem; }
+  nav .brand { font-family: "Source Serif 4", Georgia, serif; font-weight: 600; font-size: 1.05rem; color: var(--ink); }
+  nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 1.2rem; flex-wrap: wrap; }
+  nav ul a { color: var(--muted); font-size: .9rem; font-weight: 500; }
+  nav ul a:hover { color: var(--accent); text-decoration: none; }
+  .wrap { max-width: 920px; margin: 0 auto; }
+  main .wrap { padding: 0 1.5rem; }
+
+  header.hero { padding: 4.5rem 0 3rem; border-bottom: 1px solid var(--line); }
+  .hero h1 {
+    font-family: "Source Serif 4", Georgia, serif; font-weight: 600;
+    font-size: clamp(2rem, 4.5vw, 2.8rem); line-height: 1.15; margin: 0 0 .4rem;
+  }
+  .hero .role { font-size: 1.1rem; color: var(--muted); margin: 0 0 1.4rem; }
+  .hero p.lead { font-size: 1.05rem; max-width: 46rem; margin: 0 0 1.6rem; }
+  .links { display: flex; flex-wrap: wrap; gap: .6rem; }
+  .btn {
+    display: inline-block; padding: .45rem .95rem; border-radius: 6px;
+    border: 1px solid var(--line); background: var(--card); color: var(--ink);
+    font-size: .9rem; font-weight: 500;
+  }
+  .btn:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn.primary:hover { background: #174a6d; color: #fff; }
+
+  section { padding: 3rem 0 1rem; }
+  h2 {
+    font-family: "Source Serif 4", Georgia, serif; font-weight: 600;
+    font-size: 1.6rem; margin: 0 0 1.3rem;
+  }
+  h3 { font-size: 1.02rem; font-weight: 600; margin: 0 0 .2rem; }
+  .muted { color: var(--muted); }
+  .small { font-size: .9rem; }
+
+  .tags { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+  .tags li { background: var(--accent-soft); color: #174a6d; padding: .3rem .75rem; border-radius: 999px; font-size: .88rem; }
+
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1rem; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 1.2rem 1.3rem; }
+  .card h3 { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 1.05rem; }
+  .card p { margin: .4rem 0 .8rem; font-size: .94rem; }
+  .card .card-links { display: flex; gap: 1rem; flex-wrap: wrap; font-size: .9rem; font-weight: 500; }
+
+  ol.pubs { padding-left: 1.3rem; margin: 0; }
+  ol.pubs li { margin-bottom: 1rem; padding-left: .3rem; }
+  .pubs .title { font-weight: 600; }
+  .pubs .venue { font-style: italic; }
+  .label { display: inline-block; font-size: .72rem; font-weight: 600; text-transform: uppercase; letter-spacing: .04em;
+           background: #f3ede1; color: #7a5a1c; border-radius: 4px; padding: .05rem .4rem; margin-right: .35rem; vertical-align: 1px; }
+  h4 { font-size: .82rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 1.6rem 0 .7rem; font-weight: 600; }
+
+  .timeline { list-style: none; margin: 0; padding: 0; }
+  .timeline li { display: grid; grid-template-columns: 7.5rem 1fr; gap: 1rem; padding: .9rem 0; border-top: 1px solid var(--line); }
+  .timeline li:first-child { border-top: 0; }
+  .timeline .when { color: var(--muted); font-size: .9rem; padding-top: .1rem; }
+  .timeline ul { margin: .4rem 0 0; padding-left: 1.1rem; font-size: .94rem; }
+  .timeline ul li { display: list-item; border: 0; padding: .1rem 0; }
+
+  footer { margin-top: 3rem; border-top: 1px solid var(--line); padding: 2rem 0 3rem; }
+  footer .wrap { padding: 0 1.5rem; }
+
+  @media (max-width: 640px) {
+    nav ul { display: none; }
+    .timeline li { grid-template-columns: 1fr; gap: .2rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top">M. Abdullah Al-Mamun</a>
+    <ul>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#software">Software</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#teaching">Teaching</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="top">
+<div class="wrap">
+
+  <header class="hero">
+    <h1>M. Abdullah Al-Mamun, PhD</h1>
+    <p class="role">Biostatistician &middot; New Orleans, Louisiana</p>
+    <p class="lead">
+      I develop Bayesian methods for personalized and small-sample clinical trials, with a focus on
+      finding which patients respond differently to treatment. I earned my PhD in Biostatistics from
+      LSU Health Sciences Center in 2026, and before that spent six years analyzing large population
+      health surveys at icddr,b in Bangladesh. I write open-source R software so that the methods I
+      develop can be used by others.
+    </p>
+    <div class="links">
+      <a class="btn primary" href="mailto:abdullah.al.mamun.stat@gmail.com">Email me</a>
+      <a class="btn" href="https://github.com/abdullah-al-mamun-stat">GitHub</a>
+      <a class="btn" href="https://arxiv.org/abs/2612.09767">Latest preprint</a>
+      <a class="btn" href="https://digitalscholar.lsuhsc.edu/cgi/viewcontent.cgi?article=1019&amp;context=etd_sph">Dissertation</a>
+    </div>
+  </header>
+
+  <section id="research">
+    <h2>Research interests</h2>
+    <ul class="tags">
+      <li>N-of-1 and personalized trials</li>
+      <li>Heterogeneous treatment effects</li>
+      <li>Bayesian hierarchical and clustering models</li>
+      <li>Clinical trial design and methodology</li>
+      <li>Longitudinal and repeated-measures data</li>
+      <li>Binary regression and robust inference</li>
+      <li>Environmental and population health</li>
+      <li>Statistical software in R and C++</li>
+    </ul>
+    <p style="margin-top:1.4rem">
+      My dissertation, <em>Bayesian Analyses and Design of Aggregated N-of-1 Clinical Trials</em>
+      (advisor: Andrew G. Chapple), proposes a Bayesian clustering model that borrows information
+      locally, among patients who respond alike, rather than shrinking every patient toward one global
+      mean. This helps find subgroups of responders in series of N-of-1 trials.
+    </p>
+  </section>
+
+  <section id="software">
+    <h2>Software</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>BayesClustNof1</h3>
+        <p>R package with an Rcpp back end for Bayesian analysis of aggregated N-of-1 trials. It
+          implements the hierarchical and clustering models from my dissertation, including
+          spike-and-slab time, block and period effects.</p>
+        <div class="card-links">
+          <a href="https://github.com/abdullah-al-mamun-stat/BayesClustNof1">GitHub</a>
+          <a href="https://doi.org/10.5281/zenodo.24647903">Zenodo archive</a>
+        </div>
+      </div>
+      <div class="card">
+        <h3>binregMML</h3>
+        <p>R package for binary regression with logistic and nonlogistic links (probit, complementary
+          log-log, Student t, generalized logistic) fitted by modified maximum likelihood, following
+          Tiku and Vaughan (1997). With Juhnar Esmeralda and Evrim Oral.</p>
+        <div class="card-links">
+          <a href="https://github.com/abdullah-al-mamun-stat/binregMML">GitHub</a>
+          <a href="https://abdullah-al-mamun-stat.github.io/binregMML/">Website</a>
+          <a href="https://abdullah-al-mamun-stat.github.io/binregMML/articles/binary-regression-guide.html">Guide</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="publications">
+    <h2>Publications</h2>
+
+    <h4>Preprint</h4>
+    <ol class="pubs">
+      <li>
+        <strong>Al-Mamun, M. A.</strong>, &amp; Chapple, A. G. (2026).
+        <span class="title">Local versus global borrowing of patient-specific treatment effects in series of N-of-1 trials.</span>
+        <span class="venue">arXiv</span>:2612.09767.
+        <a href="https://arxiv.org/abs/2612.09767">arXiv</a> &middot;
+        <a href="https://doi.org/10.5281/zenodo.24664458">Reproducibility archive</a>
+      </li>
+    </ol>
+
+    <h4>Peer-reviewed articles</h4>
+    <ol class="pubs">
+      <li>
+        Guo, C., Mathieu-Campbell, M. E., Blanchard, T., Khachatryan, L., <strong>Al-Mamun, M. A.</strong>, Yu, Q.,
+        Lard, M. L., Ogunmusi, O., Vallee, B., Subra, W., Edwards, I., Malone, D., Lomnicki, S., Cormier, S. A.,
+        &amp; Richmond-Bryant, J. (2025).
+        <span class="title">Persistent chemicals in particulate matter (PM) near a hazardous waste thermal treatment facility.</span>
+        <span class="venue">Atmospheric Pollution Research</span>, 17(2), 102769.
+        <a href="https://doi.org/10.1016/j.apr.2025.102769">DOI</a>
+      </li>
+      <li>
+        Bakshi, A., Baconguis, L., <strong>Al-Mamun, M. A.</strong>, Yu, Q., Richmond-Bryant, J., &amp; Cormier, S. A. (2025).
+        <span class="title">A case study of long-term disease burden in a rural community near an open burn facility.</span>
+        <span class="venue">Experimental Biology and Medicine</span>, 250, 10710.
+        <a href="https://doi.org/10.3389/ebm.2025.10710">DOI</a>
+      </li>
+      <li>
+        Ahsan, K. Z., Arifeen, S. E., <strong>Al-Mamun, M. A.</strong>, Khan, S. H., &amp; Chakraborty, N. (2017).
+        <span class="title">Effects of individual, household and community characteristics on child nutritional status in the slums of urban Bangladesh.</span>
+        <span class="venue">Archives of Public Health</span>, 75(1), 9.
+        <a href="https://doi.org/10.1186/s13690-017-0176-x">DOI</a>
+      </li>
+    </ol>
+
+    <h4>Dissertation</h4>
+    <ol class="pubs">
+      <li>
+        <strong>Al-Mamun, M. A.</strong> (2026).
+        <span class="title">Bayesian Analyses and Design of Aggregated N-of-1 Clinical Trials.</span>
+        PhD dissertation, LSU Health Sciences Center, New Orleans.
+        <a href="https://digitalscholar.lsuhsc.edu/cgi/viewcontent.cgi?article=1019&amp;context=etd_sph">Full text</a> &middot;
+        <a href="https://www.proquest.com/docview/3364729799">ProQuest</a>
+      </li>
+    </ol>
+
+    <h4>Selected presentations</h4>
+    <ol class="pubs">
+      <li>
+        <strong>Al-Mamun, M. A.</strong>, &amp; Chapple, A. G. (2025).
+        <span class="title">Bayesian analyses and design of aggregated N-of-1 clinical trials.</span>
+        Poster, Joint Statistical Meetings, Nashville, TN.
+      </li>
+      <li>
+        Esmeralda, J., <strong>Al-Mamun, M. A.</strong>, &amp; Oral, E. (2024).
+        <span class="title">Implementing binary regression in R: An application to environmental data.</span>
+        Poster, SPH Delta Omega Honors Day, LSU Health Sciences Center, New Orleans, LA.
+      </li>
+    </ol>
+  </section>
+
+  <section id="experience">
+    <h2>Experience</h2>
+    <ul class="timeline">
+      <li>
+        <div class="when">2022&ndash;2026</div>
+        <div>
+          <h3>Graduate Research Assistant and Doctoral Researcher</h3>
+          <div class="muted small">School of Public Health, LSU Health Sciences Center, New Orleans</div>
+          <ul>
+            <li>LSU Superfund Research Program: analyzed 18 years of Louisiana hospital discharge and mortality records to compare disease burden near an open burn facility with reference populations, and used penalized regression to identify environmental predictors of PM<sub>2.5</sub> and EPFR concentrations.</li>
+            <li>Built a parsimonious prediction model and clinician-friendly risk score for rapid progressors in ALS using the PRO-ACT database, with School of Medicine investigators.</li>
+            <li>Analyzed how the timing of genetic testing influenced treatment decisions among patients newly diagnosed with breast cancer, with the Louisiana Cancer Research Center.</li>
+          </ul>
+        </div>
+      </li>
+      <li>
+        <div class="when">2015&ndash;2021</div>
+        <div>
+          <h3>Senior Research Officer</h3>
+          <div class="muted small">icddr,b, Dhaka, Bangladesh</div>
+          <ul>
+            <li>Analyzed national population and health surveys, including the Demographic and Health Survey and the Urban Health Survey.</li>
+            <li>Co-authored the government&rsquo;s biannual Program Implementation Reports for the 3rd and 4th Health, Population and Nutrition Sector Programme (2017&ndash;2021).</li>
+            <li>Built data dashboards for program monitoring.</li>
+          </ul>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <section id="teaching">
+    <h2>Teaching</h2>
+    <p class="muted small" style="margin-top:-.6rem">Secondary Instructor and Graduate Teaching Assistant, School of Public Health, LSU Health Sciences Center, 2021&ndash;2025</p>
+    <ul class="timeline">
+      <li><div class="when">BIOS 6314</div><div><h3>Clinical Trials Methodology</h3><div class="muted small">Secondary instructor. Study protocols, statistical analysis plans, sample size, trial phases, and parallel, crossover and N-of-1 designs.</div></div></li>
+      <li><div class="when">BIOS 6210</div><div><h3>Categorical Data Analysis</h3><div class="muted small">Secondary instructor. Course materials, solution sets and grading.</div></div></li>
+      <li><div class="when">BIOS 6100/6102</div><div><h3>Biostatistical Methods I and II</h3><div class="muted small">Teaching assistant. SAS and Stata labs on regression, hypothesis testing and data management.</div></div></li>
+      <li><div class="when">BIOS 3115</div><div><h3>Basic Statistics</h3><div class="muted small">Teaching assistant for undergraduate nursing students.</div></div></li>
+    </ul>
+  </section>
+
+  <section id="education">
+    <h2>Education</h2>
+    <ul class="timeline">
+      <li><div class="when">2021&ndash;2026</div><div><h3>PhD in Biostatistics</h3><div class="muted small">LSU Health Sciences Center, School of Public Health, New Orleans</div></div></li>
+      <li><div class="when">2015</div><div><h3>MS in Applied Statistics</h3><div class="muted small">University of Dhaka, Bangladesh</div></div></li>
+      <li><div class="when">2014</div><div><h3>BS in Applied Statistics</h3><div class="muted small">University of Dhaka, Bangladesh</div></div></li>
+    </ul>
+  </section>
+
+  <section id="skills">
+    <h2>Tools</h2>
+    <p style="margin:0">R (package development, Rcpp), SAS, Stata, Git and GitHub, R Markdown, LaTeX.</p>
+  </section>
+
+</div>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <p style="margin:0 0 .3rem">
+      <a href="mailto:abdullah.al.mamun.stat@gmail.com">abdullah.al.mamun.stat@gmail.com</a>
+    </p>
+    <p class="muted small" style="margin:0">
+      New Orleans, Louisiana &middot; <a href="https://github.com/abdullah-al-mamun-stat">GitHub</a>
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>
